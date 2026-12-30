@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f3">
+  <title>Artify — Creative studio</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+  <script src="/paint.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2c1.3 6.1 3.9 8.7 10 10-6.1 1.3-8.7 3.9-10 10C10.7 15.9 8.1 13.3 2 12 8.1 10.7 10.7 8.1 12 2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4Zm10-10 4 4"/></symbol>
+  </svg>
+  <div class="shell">
+    <aside class="sidebar">
+      <button class="brand" data-view="studio" aria-label="Artify home"><span class="logo"><svg><use href="#spark"/></svg></span>Artify<span class="brand-dot">.</span></button>
+      <div class="side-label">Workspace</div>
+      <nav aria-label="Workspace">
+        <button class="nav active" data-view="studio"><svg><use href="#spark"/></svg>Imagination</button>
+        <button class="nav" data-view="gallery"><svg><use href="#grid"/></svg>My gallery</button>
+        <button class="nav" id="newCanvas"><svg><use href="#edit"/></svg>Paint canvas</button>
+      </nav>
+      <div class="side-bottom">
+        <button class="connection" id="connectionBtn"><span class="indicator" id="indicator"></span><span><strong>OpenAI connection</strong><small id="connectionStatus">Checking…</small></span><svg><use href="#link"/></svg></button>
+        <button class="account" id="accountBtn"><span class="avatar" id="avatar">A</span><span><strong id="accountName">Your account</strong><small id="accountSub">Sign in to save</small></span><span class="chevron">›</span></button>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Imagination</b></div><div class="head-actions"><button class="secondary" id="quickCanvas">+ New canvas</button><button class="top-account" id="topAccount">Sign in</button></div></header>
+      <section id="studio" class="page">
+        <div class="intro"><div class="eyebrow"><span class="eyeline"></span> Creative studio</div><h1>Imagination<span class="period">.</span></h1><p>Turn a thought into an image. Create, refine, and keep your work in one place.</p></div>
+        <div class="workspace">
+          <section class="composer panel">
+            <div class="panel-heading"><span class="icon-tile"><svg><use href="#spark"/></svg></span><div><h2>Create an image</h2><p>Start with a description</p></div></div>
+            <label for="prompt">Your prompt</label>
+            <textarea id="prompt" maxlength="4000" placeholder="Describe the subject, style, lighting, and mood…"></textarea>
+            <div class="count" id="count">0 / 4000</div>
+            <div class="options"><label for="size">Aspect ratio</label><select id="size"><option value="1024x1024">Square · 1:1</option><option value="1536x1024">Landscape · 3:2</option><option value="1024x1536">Portrait · 2:3</option></select></div>
+            <button class="primary" id="createBtn"><svg><use href="#spark"/></svg>Generate image <span>→</span></button>
+            <div class="suggest-label">Try a prompt</div>
+            <div class="chips"><button data-prompt="A quiet greenhouse on Mars, glowing at dusk, cinematic editorial photography">Mars greenhouse</button><button data-prompt="A sculptural lavender ribbon floating in soft studio light, abstract luxury design">Ribbon study</button><button data-prompt="An underwater library with golden sunbeams, richly detailed fantasy illustration">Ocean library</button></div>
+          </section>
+          <section class="stage" id="stage">
+            <div class="stage-art"><img id="stageImage" src="/artwork.svg" alt="Abstract lavender ribbon artwork"><div class="stage-shade"></div><div class="stage-tag" id="stageTag"><span></span> Studio sample</div>
+              <div class="stage-caption"><div><div class="stage-kicker" id="stageKicker">Featured artwork</div><h2 id="stageTitle">Lavender study</h2></div><button class="stage-action" id="editBtn"><svg><use href="#edit"/></svg>Open editor</button></div>
+            </div>
+          </section>
+        </div>
+        <section class="recent"><div class="section-head"><div><div class="eyebrow">Your workspace</div><h2>Recent creations</h2></div><div class="head-actions"><button class="secondary importBtn"><svg><use href="#upload"/></svg>Import</button><button class="text-btn" data-view="gallery">View gallery →</button></div></div><div id="recentGrid" class="project-grid"></div></section>
+      </section>
+      <section id="gallery" class="page hidden"><div class="intro"><div class="eyebrow"><span class="eyeline"></span> Your workspace</div><h1>My gallery<span class="period">.</span></h1><p>Your saved images, ready to open and refine.</p></div><div class="section-head"><h2>All creations</h2><button class="secondary importBtn"><svg><use href="#upload"/></svg>Import</button></div><div id="galleryGrid" class="project-grid"></div></section>
+    </main>
+  </div>
+  <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,application/json,.json" hidden>
+  <dialog id="authDialog"><div class="dialog-inner"><button class="close" data-close="authDialog" aria-label="Close">×</button><span class="icon-tile"><svg><use href="#spark"/></svg></span><h2 id="authTitle">Sign in to Artify</h2><p id="authDescription">Access your saved creations on this server.</p>
+    <form id="authForm"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required maxlength="254"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required><p class="form-error" id="authError" role="alert"></p><button class="primary" id="authSubmit">Sign in →</button></form>
+    <button class="text-btn switch" id="authSwitch">Create an account</button></div></dialog>
+  <dialog id="connectionDialog"><div class="dialog-inner"><button class="close" data-close="connectionDialog" aria-label="Close">×</button><span class="icon-tile"><svg><use href="#link"/></svg></span><h2>OpenAI connection</h2><p id="connectionDetails"></p><p>API usage is billed separately from ChatGPT subscriptions. Get a key from <a href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer">OpenAI API keys</a>.</p><form id="keyForm" class="hidden"><label for="apiKey">API key</label><input id="apiKey" type="password" autocomplete="off" required><small>The key stays in memory until Artify stops.</small><button class="primary">Connect</button></form><button class="secondary" id="refreshConnection">Check configuration</button></div></dialog>
+  <dialog id="accountDialog"><div class="dialog-inner"><button class="close" data-close="accountDialog" aria-label="Close">×</button><h2>Your account</h2><p id="accountEmail"></p><button class="secondary" id="logoutBtn">Sign out</button></div></dialog>
+  <dialog id="newDialog"><form class="dialog-inner" id="newForm"><button type="button" class="close" data-close="newDialog" aria-label="Close">×</button><h2>New canvas</h2><p>Choose a starting size in pixels.</p><label for="canvasSize">Canvas size</label><select id="canvasSize"><option value="1024,1024">Square · 1024 × 1024</option><option value="1600,900">Landscape · 1600 × 900</option><option value="900,1600">Portrait · 900 × 1600</option><option value="1920,1080">Full HD · 1920 × 1080</option></select><button class="primary">Create canvas</button></form></dialog>
+  <dialog id="editorDialog" class="editor-dialog"><div class="editor-head"><div class="editor-brand"><span class="logo"><svg><use href="#spark"/></svg></span><div><div class="eyebrow">Artify Studio</div><h2>Canvas editor</h2></div></div><div class="zoom-control"><label for="zoom">Zoom <output id="zoomVal">100%</output></label><input id="zoom" type="range" min="50" max="200" step="10" value="100"><button class="secondary" id="fitBtn">Fit</button></div><button class="close" data-close="editorDialog" aria-label="Close editor">×</button></div>
+    <div class="editor-layout"><div class="paint-tools" aria-label="Paint tools">
+      <div class="eyebrow">Tools</div>
+      <button data-tool="brush" class="selected" title="Brush (B)">✎ <span>Brush</span></button>
+      <button data-tool="pencil" title="Pencil (P)">✐ <span>Pencil</span></button>
+      <button data-tool="eraser" title="Eraser (E)">▱ <span>Eraser</span></button>
+      <button data-tool="fill" title="Fill (G)">◩ <span>Fill</span></button>
+      <button data-tool="picker" title="Eyedropper (I)">◉ <span>Pick color</span></button>
+      <button data-tool="line">╱ <span>Line</span></button>
+      <button data-tool="rect">□ <span>Rectangle</span></button>
+      <button data-tool="ellipse">○ <span>Ellipse</span></button>
+      <button data-tool="text">T <span>Text</span></button>
+    </div><div class="canvas-area"><canvas id="canvas"></canvas></div><div class="editor-controls">
+      <div class="eyebrow">Paint settings</div>
+      <label for="paintColor">Color</label><input id="paintColor" type="color" value="#7054a6">
+      <div class="swatches" aria-label="Quick colors"><button data-color="#25242c" style="--swatch:#25242c" aria-label="Charcoal"></button><button data-color="#ffffff" style="--swatch:#ffffff" aria-label="White"></button><button data-color="#7054a6" style="--swatch:#7054a6" aria-label="Purple"></button><button data-color="#df5c50" style="--swatch:#df5c50" aria-label="Red"></button><button data-color="#efb44c" style="--swatch:#efb44c" aria-label="Gold"></button><button data-color="#409879" style="--swatch:#409879" aria-label="Green"></button><button data-color="#467fd0" style="--swatch:#467fd0" aria-label="Blue"></button></div>
+      <label for="brushStyle">Brush style</label><select id="brushStyle"><option value="round">Round</option><option value="square">Square</option><option value="marker">Marker</option><option value="airbrush">Airbrush</option></select>
+      <label for="brushSize">Size <output id="sizeVal">20 px</output></label><input id="brushSize" type="range" min="1" max="160" value="20">
+      <label for="paintOpacity">Opacity <output id="opacityVal">100%</output></label><input id="paintOpacity" type="range" min="1" max="100" value="100">
+      <label for="paintText">Text tool content</label><input id="paintText" maxlength="200" placeholder="Click canvas to place">
+      <label class="check-label"><input id="shapeFill" type="checkbox"> Fill shapes</label>
+      <div class="layer-panel"><div class="layer-heading"><strong>Layers</strong><button class="secondary" id="addLayer">+ Add</button></div><div id="layerList"></div>
+      <div class="tool-row"><button class="secondary" id="layerUp">↑</button><button class="secondary" id="layerDown">↓</button><button class="secondary" id="removeLayer">Remove</button></div></div>
+      <label for="projectTitle">Project name</label><input id="projectTitle" maxlength="100">
+      <label for="brightness">Brightness <output id="brightnessVal">100%</output></label><input id="brightness" type="range" min="30" max="180" value="100">
+      <label for="contrast">Contrast <output id="contrastVal">100%</output></label><input id="contrast" type="range" min="30" max="180" value="100">
+      <label for="saturation">Saturation <output id="saturationVal">100%</output></label><input id="saturation" type="range" min="0" max="200" value="100">
+      <label for="caption">Text overlay</label><input id="caption" maxlength="100" placeholder="Optional text">
+      <div class="tool-row"><button class="secondary" id="applyBtn">Apply changes</button><button class="secondary" id="undoBtn">Undo</button><button class="secondary" id="redoPaint">Redo</button></div>
+      <div class="tool-row"><button class="secondary" id="rotateBtn">Rotate 90°</button><button class="secondary" id="cropBtn">Square crop</button></div>
+      <button class="primary" id="saveEditor">Save to gallery</button>
+      <button class="secondary" id="copyEditor">Save as a copy</button>
+      <div class="tool-row"><button class="secondary" id="exportPng">Export PNG</button><button class="secondary" id="exportJson">Project file</button></div>
+      <label for="editPrompt">AI edit instruction</label><textarea id="editPrompt" maxlength="4000" placeholder="Describe a change to this image"></textarea><button class="secondary" id="aiEdit">Edit with OpenAI</button>
+    </div></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
